@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  api:
+    build:
+      context: api
+      dockerfile: Dockerfile
+    image: sinto-ai-api
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - ./api/app:/app
+      - /mnt/data/ai_app/static:/app/static
+
+  nginx:
+    build: nginx
+    image: sinto-ai-nginx
+    ports:
+      - "3401:3401"
+    depends_on:
+      - api
+
+  redis:
+    build: redis
+    image: sinto-ai-redis

@@ -1,0 +1,23 @@
+version: "2.3"
+
+services:
+  api:
+    build: 
+      context: api
+      dockerfile: Dockerfile_for_tensorflow_cpu
+    image: sinto-ai-api
+    volumes:
+      - ./api/app:/app
+      - /mnt/data/ai_app/static:/app/static
+    
+  nginx:
+    build: nginx
+    image: sinto-ai-nginx
+    ports:
+      - "3401:3401"
+    links:
+      - api
+
+  redis:
+    build: redis
+    image: sinto-ai-redis
